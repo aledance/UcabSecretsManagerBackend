@@ -10,4 +10,17 @@ const kmsClient = new KeyManagementServiceClient({
   location: process.env.KMS_LOCATION,
 });
 
-export { firestore, kmsClient };
+// Ruta completa de la KEK en Cloud KMS.
+// Ejemplo: projects/<id>/locations/us-central1/keyRings/secrets-keyring/cryptoKeys/secrets-master-kek
+const kmsKeyName = [
+  'projects',
+  process.env.GCP_PROJECT_ID,
+  'locations',
+  process.env.KMS_LOCATION,
+  'keyRings',
+  process.env.KMS_KEY_RING,
+  'cryptoKeys',
+  process.env.KMS_CRYPTO_KEY,
+].join('/');
+
+export { firestore, kmsClient, kmsKeyName };
