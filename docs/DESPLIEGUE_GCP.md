@@ -5,6 +5,10 @@
 >
 > Corresponde al apartado **3. Aprovisionamiento en GCP (Paso a Paso)** de la guía del proyecto.
 > Los pasos 1–4 se pueden automatizar con `npm run setup:gcp` (ver al final).
+>
+> **¿Sin facturación?** Cloud KMS y Cloud Run no se pueden habilitar sin billing.
+> En ese caso usa la alternativa gratuita con Render + KEK local:
+> [`DESPLIEGUE_RENDER.md`](DESPLIEGUE_RENDER.md). Firestore sí funciona sin billing.
 
 ---
 

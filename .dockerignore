@@ -1,0 +1,24 @@
+node_modules
+npm-debug.log*
+yarn-error.log*
+
+# Secretos y configuración local
+.env
+.env.*
+!.env.example
+
+# Control de versiones y metadatos
+.git
+.gitignore
+.gitattributes
+.github
+
+# Documentación y artefactos que no se usan en runtime
+docs
+*.md
+firestore.rules
+render.yaml
+
+# Salidas locales
+coverage
+.nyc_output

@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: secrets-manager-api
+    runtime: docker
+    plan: free
+    region: ohio
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: GCP_PROJECT_ID
+        value: sistema-de-gestion-de-secretos
+      - key: GCP_SERVICE_ACCOUNT
+        value: secrets-backend@sistema-de-gestion-de-secretos.iam.gserviceaccount.com
+      # Sin billing no hay Cloud KMS: se usa la KEK local AES-256-GCM.
+      - key: KEK_PROVIDER
+        value: local
+      - key: JWT_SECRET
+        sync: false
+      - key: LOCAL_MASTER_KEY
+        sync: false
+      - key: FIREBASE_TOKEN
+        sync: false
+      - key: CORS_ORIGIN
+        sync: false
