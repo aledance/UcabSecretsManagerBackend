@@ -8,6 +8,7 @@
     "dev": "node server.js",
     "start": "node server.js",
     "seed": "node scripts/seed.js",
+    "smoke:remote": "node scripts/smoke-remote.mjs",
     "setup:gcp": "bash scripts/setup-gcp.sh",
     "deploy": "bash scripts/deploy.sh"
   },
